@@ -1,6 +1,6 @@
 # 003: The right reading in context
 
-Written: 2026-12-29. Status: In progress (approved 2026-12-29, owner: "fix them all then")
+Written: 2026-12-29. Status: Done 2026-12-29
 Depends on: 002
 Related: plan 001, open question 4 (word-level Hán Việt)
 
@@ -34,8 +34,16 @@ As plan 002: work on `main`, tests + typecheck + validate before each push, orde
 
 ## Run log
 
-- [ ] 1 Splitting
-- [ ] 2 Context
-- [ ] 3 Hán Việt per word
-- [ ] 4 MCP
-- [ ] 5 Live
+- [x] 1 Splitting
+- [x] 2 Context
+- [x] 3 Hán Việt per word
+- [x] 4 MCP
+- [x] 5 Live
+
+Result: release `data-2026-12-29-88591fd` (14,271 entries and 126 characters rewritten), API version ca82efe6, live evals 20/20.
+
+Known limits:
+
+- Context rules cover about 25 characters (`opencidian-api/src/lib/context.ts`). Checked by reading samples from 11,000 lesson sentences: most picks are right, some are wrong, mainly 地 dì at the start of a cut-off line and 得 děi where the sentence is about the word itself.
+- The Hán Việt order was read by eye for HSK 1-4 words; higher levels rely on the same rules.
+- Not added, because hvdic does not list them: 层 tầng, 份 phận (身份 shows thân phân).

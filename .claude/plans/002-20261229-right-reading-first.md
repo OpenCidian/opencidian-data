@@ -1,6 +1,6 @@
 # 002: The right reading first
 
-Written: 2026-12-29. Status: In progress (approved 2026-12-29)
+Written: 2026-12-29. Status: Done 2026-12-29
 Depends on: none
 Related: plan 001 (closed; its open item "word frequency" stays open)
 
@@ -56,4 +56,17 @@ Uncommitted changes in a file this plan edits, or a failing baseline.
 - [x] 2 Data build
 - [x] 3 Corrections
 - [x] 4 MCP
-- [ ] 5 Live
+- [x] 5 Live: API d0b19298, release data-2026-12-29-0acde5e (1,644 entries, 1,864 characters written), MCP deployed; live evals 16/16; issues #2 and #3 closed
+
+Added during the run:
+
+- Two-character words had the same fault (东西 "east and west", 告诉 "to sue", 结果 "to bear fruit"), and same-sound words too (后 "empress"). Owner, mid-run: "u can even give data yourself, not required to rely on other sources". So the everyday reading is chosen by hand where no source ranks it: `NOT_THE_HSK_READING` and `MAIN_READING` in `scripts/lib/hsk.ts`.
+- Meaning search ignored tone marks ("bạn" gave 桌子 "bàn"): senses that match as typed now come first.
+- A character's rare readings (那 nuó) no longer carry the HSK level.
+
+Left for the owner:
+
+- Review the 21 AI translations in `corrections/vi/` (evidence starts "AI translation") and "ăn cơm" on 吃饭.
+- `annotate_text` doesn't read the sentence: 还钱 still shows hái first, with huán in `others`.
+- Hán Việt is per character, not per word (银行 lists hành before hàng): plan 001's open question 4.
+- 哪国人 still splits 哪 + 国人: needs word frequencies.

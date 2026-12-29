@@ -1,0 +1,7 @@
+target: { entry: "风筝|風箏|feng1 zheng5" }
+field: vi.senses
+set: ["con diều; diều giấy"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: kite (lit. \"wind zither\", traditionally explained as being named after kites fitted with bamboo whistles that produced musical sounds when flown)"
+by: phucbm
+date: 2026-12-29

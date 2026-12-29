@@ -1,0 +1,7 @@
+target: { entry: "蒙|懞|meng2" }
+field: vi.senses
+set: ["(văn học) thật thà; chân thật; thành thật"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: (literary) sincere; honest; genuine"
+by: phucbm
+date: 2026-12-29

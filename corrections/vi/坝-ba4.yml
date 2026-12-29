@@ -1,0 +1,7 @@
+target: { entry: "坝|垻|ba4" }
+field: vi.senses
+set: ["(dùng trong địa danh) đồng bằng; vùng đất bằng", "(tiếng địa phương) bãi cát; bãi cạn"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: (used in place names) plain; flatland / (dialect) sandbar; shoal"
+by: phucbm
+date: 2026-12-29

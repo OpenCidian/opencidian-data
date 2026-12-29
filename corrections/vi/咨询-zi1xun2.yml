@@ -1,0 +1,7 @@
+target: { entry: "咨询|諮詢|zi1 xun2" }
+field: vi.senses
+set: ["tư vấn", "xin ý kiến", "tham vấn", "hỏi hàng (mua bán, trang trọng)"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 咨询|咨詢|zi1 xun2"
+evidence: "CVDICT, 咨询|咨詢|zi1 xun2"
+by: phucbm
+date: 2026-12-29

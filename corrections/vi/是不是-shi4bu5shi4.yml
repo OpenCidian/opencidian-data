@@ -1,0 +1,7 @@
+target: { entry: "是不是|是不是|shi4 bu5 shi4" }
+field: vi.senses
+set: ["có phải ... không (dùng để tạo câu hỏi có/không)"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: is or is not (used to form yes-no questions)"
+by: phucbm
+date: 2026-12-29

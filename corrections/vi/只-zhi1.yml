@@ -1,0 +1,7 @@
+target: { entry: "只|只|zhi1" }
+field: vi.senses
+set: ["lượng từ cho chim và một số động vật, một trong một cặp, một số dụng cụ, đồ chứa, v.v."]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 只|隻|zhi1"
+evidence: "CVDICT, 只|隻|zhi1"
+by: phucbm
+date: 2026-12-29

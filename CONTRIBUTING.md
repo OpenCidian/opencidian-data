@@ -22,6 +22,8 @@ issue: 12                           # the issue it came from, if any
 date: 2026-11-10
 ```
 
+A value with no published source is allowed when nothing better exists: say so in `evidence` (e.g. "AI translation (Claude) of the CC-CEDICT English"), so it can be checked and replaced.
+
 The build applies the sources first, then the corrections. `npm run validate` checks:
 
 - the file against `schema/correction.json`, and that the target exists;

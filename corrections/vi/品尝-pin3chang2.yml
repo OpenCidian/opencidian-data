@@ -1,0 +1,7 @@
+target: { entry: "品尝|品嚐|pin3 chang2" }
+field: vi.senses
+set: ["nếm một chút", "nếm thử"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 品尝|品嘗|pin3 chang2"
+evidence: "CVDICT, 品尝|品嘗|pin3 chang2"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { char: "捂" }
+field: hanviet.readings
+set: ["ngộ", "ô"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/捂 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { char: "啸" }
+field: hanviet.readings
+set: ["khiếu"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/啸 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

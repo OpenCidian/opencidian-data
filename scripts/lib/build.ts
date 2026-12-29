@@ -5,7 +5,7 @@
 import { gunzipSync } from "node:zlib";
 import { cleanSenses, dedupeRefs, entryId, parseFile, type RawLine } from "./cedict.ts";
 import { applyOp, type LoadedCorrection } from "./corrections.ts";
-import { parseHsk } from "./hsk.ts";
+import { listedReading, MAIN_READING, NOT_THE_HSK_READING, parseHsk } from "./hsk.ts";
 import { parseMakemeahanzi, type MmahChar } from "./makemeahanzi.ts";
 import type { Char, Entry, Src } from "./model.ts";
 import { matchKey, toMarks } from "./pinyin.ts";
@@ -38,6 +38,9 @@ export function loadSources(): SourceData {
     thieuChuu: tc.readings,
   };
 }
+
+/** CC-CEDICT writes a proper noun's pinyin with a capital: "Gao1", a surname. */
+const isProper = (e: { pinyinNum: string }) => /^[A-Z]/.test(e.pinyinNum);
 
 const IS_HAN = /^\p{Script=Han}$/u;
 
@@ -231,6 +234,34 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
     }
   }
 
+  // The HSK list gives a word's level to every reading of its spelling. Keep it on the everyday reading: first the
+  // readings listed by hand, then proper nouns (高 Gāo, a surname). Never the last one that has it.
+  for (const key of NOT_THE_HSK_READING) {
+    const isListed = listedReading(key);
+    const group = bySimp.get(key.split("|")[0]!) ?? [];
+    if (group.some((e) => e.hsk && !isListed(e))) for (const e of group) if (isListed(e)) delete e.hsk;
+  }
+  // A character's rare readings (那 nuó): those neither Make Me a Hanzi nor Unihan lists for it.
+  for (const [simp, group] of bySimp) {
+    if ([...simp].length !== 1) continue;
+    const u = src.unihan.get(simp);
+    const known = new Set([...(src.mmah.get(simp)?.pinyin ?? []), ...(u?.mandarin ?? []), ...(u?.pinyinByUse ?? [])]);
+    const isRare = (e: Entry) => !known.has(e.pinyin.toLowerCase());
+    if (group.some((e) => e.hsk && !isRare(e))) for (const e of group) if (isRare(e)) delete e.hsk;
+  }
+  for (const group of bySimp.values()) {
+    if (!group.some((e) => e.hsk && !isProper(e))) continue;
+    for (const e of group) if (isProper(e)) delete e.hsk;
+  }
+
+  // CC-CEDICT gives another traditional form its own line ("variant of 鸡 (jī)") that CVDICT may lack: same word, same
+  // pinyin, so it takes the main entry's Vietnamese. Only when the entry says so: 糖|醣 is not 糖|糖.
+  for (const e of entries) {
+    if (e.vi || !e.en.senses.some((s) => s.includes(`variant of ${e.simp} (${e.pinyin.replace(/ /g, "")})`) || s.includes(`variant of ${e.simp} (${e.pinyin})`))) continue;
+    const main = bySimp.get(e.simp)!.filter((x) => x.pinyinNum === e.pinyinNum && x.vi && !x.vi.via);
+    if (main.length === 1) e.vi = { ...main[0]!.vi!, via: main[0]!.id };
+  }
+
   // ── Entry corrections (one pronunciation of one word).
   for (const { file, c } of corrections) {
     if (!("entry" in c.target)) continue;
@@ -261,14 +292,31 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
   }
 
   // ── Character records.
+  // Make Me a Hanzi often gives one reading only (行 xíng, no háng): add the ones CC-CEDICT has for the character.
+  const dictPinyin = new Map<string, Set<string>>();
+  for (const e of entries) {
+    if ([...e.simp].length !== 1 || isProper(e) || e.pinyinNum.startsWith("xx")) continue;
+    for (const ch of new Set([e.simp, e.trad])) dictPinyin.set(ch, (dictPinyin.get(ch) ?? new Set()).add(e.pinyin));
+  }
+  const charPinyin = (ch: string): Char["pinyin"] => {
+    const m = src.mmah.get(ch);
+    const u = src.unihan.get(ch);
+    const base = m?.pinyin.length ? { readings: m.pinyin, src: "makemeahanzi" as const } : u?.mandarin?.length ? { readings: u.mandarin, src: "unihan" as const } : null;
+    const dict = [...(dictPinyin.get(ch) ?? [])];
+    if (!base) return dict.length ? { readings: dict, src: "cc-cedict" } : undefined;
+    const extra = dict.filter((p) => !base.readings.includes(p));
+    const use = (p: string) => { if (p === (MAIN_READING[ch] ?? MAIN_READING[u?.simplifiedVariants?.[0] ?? ""])) return -1; const i = u?.pinyinByUse?.indexOf(p) ?? -1; return i < 0 ? 99 : i; };
+    const readings = [...base.readings, ...extra].sort((a, b) => use(a) - use(b));
+    return { readings, src: base.src, ...(extra.length ? { extra: { readings: extra, src: "cc-cedict" as const } } : {}) };
+  };
   const hvOf = (ch: string) => charHV.get(ch) ?? resolveChar(ch);
   const chars: Char[] = [...charSet].sort().map((ch) => {
     const u = src.unihan.get(ch);
     const m = src.mmah.get(ch);
     const hv = hvOf(ch);
     const rec: Char = { char: ch, hanviet: hv ? { readings: hv.readings, src: hv.src, ...(hv.via ? { via: hv.via } : {}) } : null };
-    if (m?.pinyin.length) rec.pinyin = { readings: m.pinyin, src: "makemeahanzi" };
-    else if (u?.mandarin?.length) rec.pinyin = { readings: u.mandarin, src: "unihan" };
+    const pinyin = charPinyin(ch);
+    if (pinyin) rec.pinyin = pinyin;
     if (m?.definition) rec.en = { text: m.definition, src: "makemeahanzi" };
     else if (u?.definition) rec.en = { text: u.definition, src: "unihan" };
     if (u?.totalStrokes) rec.strokes = { count: u.totalStrokes, src: "unihan" };

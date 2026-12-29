@@ -11,9 +11,10 @@ export interface UnihanChar {
   semanticVariants?: string[]; // kSemanticVariant: interchangeable characters (告 / 吿)
   mandarin?: string[]; // kMandarin
   definition?: string; // kDefinition
+  pinyinByUse?: string[]; // kHanyuPinlu: readings in modern text, most used first ("xíng(2943) háng(218)")
 }
 
-const WANTED = new Set(["kVietnamese", "kTotalStrokes", "kRSUnicode", "kSimplifiedVariant", "kTraditionalVariant", "kZVariant", "kSemanticVariant", "kMandarin", "kDefinition"]);
+const WANTED = new Set(["kVietnamese", "kTotalStrokes", "kRSUnicode", "kSimplifiedVariant", "kTraditionalVariant", "kZVariant", "kSemanticVariant", "kMandarin", "kDefinition", "kHanyuPinlu"]);
 const FILES = ["Unihan_Readings.txt", "Unihan_IRGSources.txt", "Unihan_Variants.txt"];
 
 function cp(code: string): string {
@@ -42,6 +43,13 @@ export function parseUnihan(zip: Uint8Array): Map<string, UnihanChar> {
         case "kZVariant": rec.zVariants = v.split(/\s+/).map((c) => cp(c.split("<")[0]!)); break;
         case "kSemanticVariant": rec.semanticVariants = v.split(/\s+/).map((c) => cp(c.split("<")[0]!)); break;
         case "kMandarin": rec.mandarin = v.split(/\s+/); break;
+        case "kHanyuPinlu":
+          rec.pinyinByUse = v.split(/\s+/)
+            .map((s) => /^(.+)\((\d+)\)$/.exec(s))
+            .filter((m) => m !== null)
+            .sort((a, b) => Number(b[2]) - Number(a[2]))
+            .map((m) => m[1]!.normalize("NFC"));
+          break;
         case "kDefinition": rec.definition = v; break;
       }
       out.set(ch, rec);

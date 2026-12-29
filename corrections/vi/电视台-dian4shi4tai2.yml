@@ -1,0 +1,7 @@
+target: { entry: "电视台|電視台|dian4 shi4 tai2" }
+field: vi.senses
+set: ["đài truyền hình"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 电视台|電視臺|dian4 shi4 tai2"
+evidence: "CVDICT, 电视台|電視臺|dian4 shi4 tai2"
+by: phucbm
+date: 2026-12-29

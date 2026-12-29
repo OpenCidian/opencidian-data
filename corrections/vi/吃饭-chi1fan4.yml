@@ -1,0 +1,7 @@
+target: { entry: "吃饭|吃飯|chi1 fan4" }
+field: vi.senses
+add: ["ăn cơm"]
+reason: "The everyday Vietnamese for 吃饭 was missing, so a search for \"ăn cơm\" did not find it"
+evidence: "AI suggestion (Claude), from the CC-CEDICT English: to have a meal; Hán Việt 飯 phạn (cơm)"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { entry: "搜|蒐|sou1" }
+field: vi.senses
+set: ["(hình thức kết hợp) sưu tầm; thu thập"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: (bound form) to collect; to gather"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { char: "尴" }
+field: hanviet.readings
+set: ["giam", "dam"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt; the reading for today's words is put first
+evidence: hvdic.thivien.net/whv/尴 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { char: "掰" }
+field: hanviet.readings
+set: ["bai", "bài", "phách"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/掰 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

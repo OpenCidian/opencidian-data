@@ -1,0 +1,7 @@
+target: { entry: "致力于|致力於|zhi4 li4 yu2" }
+field: vi.senses
+set: ["dốc sức vào; tận tâm với; cống hiến cho"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: to devote oneself to; to work toward"
+by: phucbm
+date: 2026-12-29

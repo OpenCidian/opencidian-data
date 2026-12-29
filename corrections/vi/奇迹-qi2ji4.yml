@@ -1,0 +1,7 @@
+target: { entry: "奇迹|奇蹟|qi2 ji4" }
+field: vi.senses
+set: ["phép màu", "kỳ diệu", "điều kỳ diệu", "kỳ quan"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 奇迹|奇跡|qi2 ji4"
+evidence: "CVDICT, 奇迹|奇跡|qi2 ji4"
+by: phucbm
+date: 2026-12-29

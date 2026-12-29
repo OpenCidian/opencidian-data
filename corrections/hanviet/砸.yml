@@ -1,0 +1,7 @@
+target: { char: "砸" }
+field: hanviet.readings
+set: ["tạp"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/砸 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

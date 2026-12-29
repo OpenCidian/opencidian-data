@@ -1,0 +1,7 @@
+target: { entry: "看得见|看得見|kan4 de5 jian4" }
+field: vi.senses
+set: ["có thể nhìn thấy; thấy được"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: to be able to see; can see"
+by: phucbm
+date: 2026-12-29

@@ -42,7 +42,8 @@ export const Entry = z.object({
   pinyinNum: z.string(),
   /** One item per Han character of the simplified form, in order. */
   hanviet: z.array(EntryHanviet),
-  vi: z.object({ senses: z.array(z.string()), src: Src }).nullable(),
+  /** `via`: the entry the meaning was taken from, when this one is only a variant form of it. */
+  vi: z.object({ senses: z.array(z.string()), src: Src, via: z.string().optional() }).nullable(),
   en: z.object({ senses: z.array(z.string()), src: Src }),
   classifiers: z.object({ items: z.array(WordRef), src: Src }).optional(),
   /** Other words the senses point to ("variant of …", "see …"). */
@@ -59,7 +60,8 @@ const Part = z.object({ char: z.string(), hanviet: z.array(HanvietReading) });
 export const Char = z.object({
   char: z.string(),
   hanviet: z.object({ readings: z.array(HanvietReading), src: Src, via: z.string().optional() }).nullable(),
-  pinyin: z.object({ readings: z.array(z.string()), src: Src }).optional(),
+  /** Every reading, the most used first (Unihan kHanyuPinlu). `extra`: those of `readings` that `src` lacks, and where they come from. */
+  pinyin: z.object({ readings: z.array(z.string()), src: Src, extra: z.object({ readings: z.array(z.string()), src: Src }).optional() }).optional(),
   en: z.object({ text: z.string(), src: Src }).optional(),
   strokes: z.object({ count: z.number().int().positive(), src: Src }).optional(),
   radical: z.object({ char: z.string(), src: Src }).optional(),

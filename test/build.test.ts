@@ -5,6 +5,7 @@ import { before, test } from "node:test";
 import { build, loadSources, type BuildResult } from "../scripts/lib/build.ts";
 import { compare, EXPLAINED, HV_EXPLAINED, type HchWord } from "../scripts/lib/compare.ts";
 import { loadCorrections } from "../scripts/lib/corrections.ts";
+import { listedReading, NOT_THE_HSK_READING } from "../scripts/lib/hsk.ts";
 import type { Entry } from "../scripts/lib/model.ts";
 
 let r: BuildResult;
@@ -57,6 +58,46 @@ test("classifiers are structured, not left in the Vietnamese", () => {
   const e = entry("觉|覺|jiao4");
   assert.deepEqual(e.classifiers?.items.map((c) => c.simp), ["场"]);
   assert.ok(!e.vi!.senses.some((s) => s.includes("LT:")));
+});
+
+test("the HSK level stays off a proper noun when an ordinary reading has it", () => {
+  assert.equal(entry("高|高|Gao1").hsk, undefined);
+  assert.equal(entry("高|高|gao1").hsk?.hsk3, 1);
+  assert.ok(entry("北京|北京|Bei3 jing1").hsk, "the only reading keeps it");
+});
+
+test("the HSK level is on the everyday reading, and every listed exception exists", () => {
+  assert.equal(entry("东西|東西|dong1 xi1").hsk, undefined);
+  assert.ok(entry("东西|東西|dong1 xi5").hsk);
+  assert.equal(entry("后|后|hou4").hsk, undefined);
+  assert.ok(entry("后|後|hou4").hsk);
+  assert.ok(entry("佛|佛|Fo2").hsk, "a proper noun that is the HSK word");
+  for (const key of NOT_THE_HSK_READING) {
+    const isListed = listedReading(key);
+    const group = r.entries.filter((e) => e.simp === key.split("|")[0]);
+    assert.ok(group.some((e) => isListed(e) && !e.hsk), key);
+    assert.ok(group.some((e) => !isListed(e) && e.hsk), `${key}: no other reading has the level`);
+  }
+});
+
+test("a character has every reading, the most used first, and says where the added ones come from", () => {
+  const py = (ch: string) => r.chars.find((c) => c.char === ch)!.pinyin!;
+  assert.deepEqual(py("行").readings.slice(0, 2), ["xíng", "háng"]);
+  assert.deepEqual(py("觉"), { readings: ["jué", "jiào"], src: "makemeahanzi", extra: { readings: ["jiào"], src: "cc-cedict" } });
+  assert.equal(py("还").readings[0], "hái");
+  assert.equal(py("长").readings[0], "cháng");
+  assert.equal(py("長").readings[0], "cháng");
+  assert.equal(entry("那|那|nuo2").hsk, undefined, "a rare reading has no HSK level");
+});
+
+test("a variant form takes the main entry's Vietnamese, a different word doesn't", () => {
+  assert.equal(entry("鸡|鷄|ji1").vi?.via, "鸡|雞|ji1");
+  assert.ok(!entry("糖|醣|tang2").vi?.senses.includes("kẹo"));
+});
+
+test("HSK words have Hán Việt and Vietnamese", () => {
+  assert.deepEqual(r.report.hanvietMissingHsk, {});
+  assert.deepEqual(r.entries.filter((e) => e.hsk && !e.vi).map((e) => e.id), []);
 });
 
 test("coverage does not regress", () => {

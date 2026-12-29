@@ -1,0 +1,7 @@
+target: { entry: "忘不了|忘不了|wang4 bu5 liao3" }
+field: vi.senses
+set: ["không thể quên"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: cannot forget"
+by: phucbm
+date: 2026-12-29

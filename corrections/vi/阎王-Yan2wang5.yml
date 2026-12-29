@@ -1,0 +1,7 @@
+target: { entry: "阎王|閻王|Yan2 wang5" }
+field: vi.senses
+set: ["(Phật giáo) Diêm Vương, vua địa ngục", "(nghĩa bóng) người tàn ác, bạo ngược"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: (Buddhism) Yama, the King of Hell / (fig.) cruel and tyrannical person"
+by: phucbm
+date: 2026-12-29

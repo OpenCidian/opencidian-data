@@ -20,7 +20,7 @@ The name: 词典 *cídiǎn* and 詞典 *từ điển* are the same word, read in
 }
 ```
 
-Characters have their own record (`dist/chars.jsonl`): Hán Việt readings, pinyin, radical, stroke count, breakdown (IDS), and the meaning and sound parts, each with its own Hán Việt reading. `classifiers` and `refs` (the words a sense points to) are structured fields, not text in the meaning. A field changed by a correction has `"src": "correction"` and is listed in `corrected`. The full schema is in [`schema/`](schema/).
+Characters have their own record (`dist/chars.jsonl`): Hán Việt readings, pinyin, radical, stroke count, breakdown (IDS), and the meaning and sound parts, each with its own Hán Việt reading. `pinyin.readings` has every reading, the most used first. `hsk` is only on the reading the HSK word has (东西 dōng xi, not dōng xī); `vi.via` names the main entry a variant form takes its Vietnamese from. Where no source ranks two readings, the choice is ours (`scripts/lib/hsk.ts`). `classifiers` and `refs` (the words a sense points to) are structured fields, not text in the meaning. A field changed by a correction has `"src": "correction"` and is listed in `corrected`. The full schema is in [`schema/`](schema/).
 
 ## Sources
 

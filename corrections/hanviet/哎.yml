@@ -1,0 +1,7 @@
+target: { char: "哎" }
+field: hanviet.readings
+set: ["ai", "ngải"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/哎 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

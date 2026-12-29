@@ -1,0 +1,7 @@
+target: { entry: "摆|襬|bai3" }
+field: vi.senses
+set: ["gấu áo; gấu váy; vạt dưới của quần áo"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: hem (at the bottom of a garment)"
+by: phucbm
+date: 2026-12-29

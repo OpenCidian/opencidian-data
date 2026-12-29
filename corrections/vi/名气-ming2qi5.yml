@@ -1,0 +1,7 @@
+target: { entry: "名气|名氣|ming2 qi5" }
+field: vi.senses
+set: ["danh tiếng; tiếng tăm"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: reputation; fame"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { entry: "它|牠|ta1" }
+field: vi.senses
+set: ["nó (đại từ chỉ con vật)"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: it (pronoun for an animal)"
+by: phucbm
+date: 2026-12-29

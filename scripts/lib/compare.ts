@@ -25,10 +25,12 @@ export type Kind =
   | "vi-ours-only"
   | "vi-ours-fallback-match"
   | "vi-cvdict-duplicate-key"
+  | "vi-corrected"
   | "unexplained";
 
 export const EXPLAINED: Record<Exclude<Kind, "unexplained">, string> = {
   same: "Same pinyin and the same Vietnamese senses.",
+  "vi-corrected": "A correction file changes the Vietnamese (corrections/vi/).",
   "word-not-in-cedict": "The word is in chinese-lexicon (an older CC-CEDICT plus its own additions) but not in the pinned CC-CEDICT.",
   "pinyin-differs": "chinese-lexicon writes this word's pinyin differently from the pinned CC-CEDICT (an older CEDICT reading, or letters written as one syllable).",
   "vi-same-after-cleanup": "Same senses once hieu-chu-han's raw CEDICT markers ([jue2], LT:…) are rendered the way OpenCidian renders them.",
@@ -98,6 +100,7 @@ export function compare(words: HchWord[], entries: Entry[], cvdict: RawLine[]): 
     else if (lines.some((l) => l.id !== e.id && key(l.senses) === key(theirs))) kind = "vi-theirs-other-line";
     else if (lines.filter((l) => l.id === e.id).length > 1 && lines.some((l) => l.id === e.id && key(l.senses) === key(theirs))) kind = "vi-cvdict-duplicate-key";
     else if (!exact && ours.length && lines.some((l) => key(l.senses) === key(ours))) kind = "vi-ours-fallback-match";
+    else if (e.corrected?.includes("vi.senses")) kind = "vi-corrected";
     else kind = "unexplained";
     rows.push({ word: w, kind, ours: ours0 });
 

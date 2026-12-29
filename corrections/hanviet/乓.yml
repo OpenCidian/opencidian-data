@@ -1,0 +1,7 @@
+target: { char: "乓" }
+field: hanviet.readings
+set: ["bang", "bàng"]
+reason: Not in Thiều Chửu (catusf/tudien) or Unihan kVietnamese, so the HSK character had no Hán Việt
+evidence: hvdic.thivien.net/whv/乓 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

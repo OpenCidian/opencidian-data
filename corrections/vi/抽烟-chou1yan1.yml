@@ -1,0 +1,7 @@
+target: { entry: "抽烟|抽菸|chou1 yan1" }
+field: vi.senses
+set: ["hút thuốc (thuốc lá, thuốc lào)"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 抽烟|抽煙|chou1 yan1"
+evidence: "CVDICT, 抽烟|抽煙|chou1 yan1"
+by: phucbm
+date: 2026-12-29

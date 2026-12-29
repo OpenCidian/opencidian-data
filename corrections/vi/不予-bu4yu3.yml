@@ -1,0 +1,7 @@
+target: { entry: "不予|不予|bu4 yu3" }
+field: vi.senses
+set: ["(trang trọng) không (làm việc gì); không cho"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: (formal) not to (do sth)"
+by: phucbm
+date: 2026-12-29

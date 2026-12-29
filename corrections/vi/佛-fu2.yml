@@ -1,0 +1,7 @@
+target: { entry: "佛|佛|fu2" }
+field: vi.senses
+set: ["dùng trong 仿佛 (fǎng fú)"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: used in 仿佛 (fǎng fú)"
+by: phucbm
+date: 2026-12-29

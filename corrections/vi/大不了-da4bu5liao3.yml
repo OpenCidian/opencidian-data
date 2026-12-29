@@ -1,0 +1,7 @@
+target: { entry: "大不了|大不了|da4 bu5 liao3" }
+field: vi.senses
+set: ["cùng lắm; tệ lắm thì", "(thường dùng ở dạng phủ định) nghiêm trọng; ghê gớm"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: at worst; if worst comes to worst / (usu. in the negative) serious; alarming"
+by: phucbm
+date: 2026-12-29

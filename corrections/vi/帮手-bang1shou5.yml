@@ -1,0 +1,7 @@
+target: { entry: "帮手|幫手|bang1 shou5" }
+field: vi.senses
+set: ["người giúp đỡ; trợ thủ"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: helper; assistant"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { entry: "伙伴|夥伴|huo3 ban4" }
+field: vi.senses
+set: ["đối tác", "bạn đồng hành", "đồng chí"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 伙伴|伙伴|huo3 ban4"
+evidence: "CVDICT, 伙伴|伙伴|huo3 ban4"
+by: phucbm
+date: 2026-12-29

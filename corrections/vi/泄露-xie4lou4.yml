@@ -1,0 +1,7 @@
+target: { entry: "泄露|泄露|xie4 lou4" }
+field: vi.senses
+set: ["làm lộ (thông tin); tiết lộ", "cũng đọc là [xiè lù]"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: to leak (information); to divulge / also pr. [xie4lu4]"
+by: phucbm
+date: 2026-12-29

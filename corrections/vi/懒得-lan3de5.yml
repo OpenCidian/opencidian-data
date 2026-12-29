@@ -1,0 +1,7 @@
+target: { entry: "懒得|懶得|lan3 de5" }
+field: vi.senses
+set: ["chẳng buồn (làm gì); ngại (làm gì)"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: to not feel like (doing sth); to be disinclined to"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { entry: "泛滥|氾濫|fan4 lan4" }
+field: vi.senses
+set: ["bị lũ lụt", "tràn bờ", "ngập lụt", "lan rộng không kiểm soát"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 泛滥|泛濫|fan4 lan4"
+evidence: "CVDICT, 泛滥|泛濫|fan4 lan4"
+by: phucbm
+date: 2026-12-29

@@ -44,6 +44,7 @@
               "unihan",
               "makemeahanzi",
               "hsk",
+              "thieu-chuu",
               "correction"
             ]
           },
@@ -77,8 +78,12 @@
                 "unihan",
                 "makemeahanzi",
                 "hsk",
+                "thieu-chuu",
                 "correction"
               ]
+            },
+            "via": {
+              "type": "string"
             }
           },
           "required": [
@@ -108,6 +113,7 @@
             "unihan",
             "makemeahanzi",
             "hsk",
+            "thieu-chuu",
             "correction"
           ]
         }
@@ -160,6 +166,7 @@
             "unihan",
             "makemeahanzi",
             "hsk",
+            "thieu-chuu",
             "correction"
           ]
         }
@@ -212,6 +219,7 @@
             "unihan",
             "makemeahanzi",
             "hsk",
+            "thieu-chuu",
             "correction"
           ]
         }
@@ -242,6 +250,7 @@
             "unihan",
             "makemeahanzi",
             "hsk",
+            "thieu-chuu",
             "correction"
           ]
         }

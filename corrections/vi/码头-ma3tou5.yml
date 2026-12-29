@@ -1,0 +1,7 @@
+target: { entry: "码头|碼頭|ma3 tou5" }
+field: vi.senses
+set: ["bến tàu; bến cảng; cầu cảng"]
+reason: "CVDICT has no Vietnamese for this HSK entry"
+evidence: "AI translation (Claude) of the CC-CEDICT English: wharf; dock; quay; pier"
+by: phucbm
+date: 2026-12-29

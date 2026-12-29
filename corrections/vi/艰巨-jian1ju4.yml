@@ -1,0 +1,7 @@
+target: { entry: "艰巨|艱鉅|jian1 ju4" }
+field: vi.senses
+set: ["khó khăn gian khổ", "(nhiệm vụ) kinh khủng", "rất khó khăn", "nghiêm trọng"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 艰巨|艱巨|jian1 ju4"
+evidence: "CVDICT, 艰巨|艱巨|jian1 ju4"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { entry: "雇佣|僱傭|gu4 yong1" }
+field: vi.senses
+set: ["thuê", "mướn"]
+reason: "CVDICT has no line for this traditional form; same word, same pinyin and same English as 雇佣|雇傭|gu4 yong1"
+evidence: "CVDICT, 雇佣|雇傭|gu4 yong1"
+by: phucbm
+date: 2026-12-29

@@ -1,0 +1,7 @@
+target: { char: "单" }
+field: hanviet.readings
+add: ["đơn"]
+reason: The reading used today is missing from Thiều Chửu (catusf/tudien)
+evidence: hvdic.thivien.net/whv/单 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

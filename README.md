@@ -10,7 +10,7 @@ The name: 词典 *cídiǎn* and 詞典 *từ điển* are the same word, read in
 {
   "id": "觉得|覺得|jue2 de5",            // simp|trad|pinyin: the key CC-CEDICT and CVDICT share
   "simp": "觉得", "trad": "覺得", "pinyin": "jué de", "pinyinNum": "jue2 de5",
-  "hanviet": [                           // one per character, so compounds get every reading
+  "hanviet": [                           // one per character; the reading that fits the word comes first
     { "char": "觉", "trad": "覺", "readings": ["giác", "giáo"], "src": "thieu-chuu", "via": "覺" },
     { "char": "得", "readings": ["đắc"], "src": "thieu-chuu" }
   ],
@@ -36,6 +36,8 @@ Characters have their own record (`dist/chars.jsonl`): Hán Việt readings, pin
 Each one is pinned in `sources/<id>/source.json` (URL at a fixed commit or version, SHA-256, licence, credit). CC-CEDICT has no versioned download, so its file is kept in git.
 
 A character's Hán Việt comes from Thiều Chửu first. Unihan's `kVietnamese` is used only where Thiều Chửu has nothing, because it often gives a Nôm reading (细 *tới*, 搬 *bưng*) rather than the Hán Việt one (*tế*, *bàn*). When a simplified character has no entry of its own, the reading comes from its traditional form or a variant, and `via` names that form.
+
+In a word, each character's `readings` start with the one that fits the word: 银行 *ngân hàng*, 行动 *hành động*. The order comes from a short list of words, then the word's own Vietnamese when it contains its Hán Việt, then a table by character and pinyin (`scripts/lib/hanviet-words.ts`). The list and the table are made by us with Claude; the readings themselves come from the sources and corrections.
 
 ## Licence
 

@@ -5,10 +5,11 @@
 import { gunzipSync } from "node:zlib";
 import { cleanSenses, dedupeRefs, entryId, parseFile, type RawLine } from "./cedict.ts";
 import { applyOp, type LoadedCorrection } from "./corrections.ts";
+import { orderHanviet } from "./hanviet-words.ts";
 import { listedReading, MAIN_READING, NOT_THE_HSK_READING, parseHsk } from "./hsk.ts";
 import { parseMakemeahanzi, type MmahChar } from "./makemeahanzi.ts";
 import type { Char, Entry, Src } from "./model.ts";
-import { matchKey, toMarks } from "./pinyin.ts";
+import { matchKey, toMarks, toNumbers } from "./pinyin.ts";
 import { readSource } from "./sources.ts";
 import { parseThieuChuu } from "./thieuchuu.ts";
 import { parseUnihan, type UnihanChar } from "./unihan.ts";
@@ -201,7 +202,7 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
       trad: l.trad,
       pinyin: toMarks(l.pinyinNum),
       pinyinNum: l.pinyinNum,
-      hanviet,
+      hanviet: orderHanviet(l.simp, l.pinyinNum, hanviet, vi?.senses ?? []),
       vi: vi && vi.senses.length ? { senses: vi.senses, src: "cvdict" } : null,
       en: { senses: en.senses, src: "cc-cedict" },
     };
@@ -316,6 +317,8 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
     const hv = hvOf(ch);
     const rec: Char = { char: ch, hanviet: hv ? { readings: hv.readings, src: hv.src, ...(hv.via ? { via: hv.via } : {}) } : null };
     const pinyin = charPinyin(ch);
+    // The reading of the character's main pronunciation first, as in the words.
+    if (rec.hanviet && pinyin) rec.hanviet = orderHanviet(ch, toNumbers(pinyin.readings[0]!), [{ char: ch, ...rec.hanviet }], []).map(({ char: _, ...h }) => h)[0]!;
     if (pinyin) rec.pinyin = pinyin;
     if (m?.definition) rec.en = { text: m.definition, src: "makemeahanzi" };
     else if (u?.definition) rec.en = { text: u.definition, src: "unihan" };

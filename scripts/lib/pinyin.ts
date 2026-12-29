@@ -49,3 +49,11 @@ export function matchKey(pinyinNum: string): string {
 export function toPlain(pinyin: string): string {
   return pinyin.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[1-5]/g, "").replace(/u:/g, "u").normalize("NFC");
 }
+
+/** One syllable with a tone mark → tone number: "háng" → "hang2", "nǚ" → "nu:3", "de" → "de5". */
+export function toNumbers(syl: string): string {
+  const tones: Record<string, string> = { "\u0304": "1", "\u0301": "2", "\u030C": "3", "\u0300": "4" };
+  let tone = "5";
+  const plain = syl.normalize("NFD").replace(/[\u0304\u0301\u030C\u0300]/g, (m) => { tone = tones[m]!; return ""; });
+  return plain.normalize("NFC").replace(/ü/g, "u:") + tone;
+}

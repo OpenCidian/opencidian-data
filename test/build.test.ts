@@ -5,6 +5,7 @@ import { before, test } from "node:test";
 import { build, loadSources, type BuildResult } from "../scripts/lib/build.ts";
 import { compare, EXPLAINED, HV_EXPLAINED, type HchWord } from "../scripts/lib/compare.ts";
 import { loadCorrections } from "../scripts/lib/corrections.ts";
+import { HANVIET_TABLES } from "../scripts/lib/hanviet-words.ts";
 import { listedReading, NOT_THE_HSK_READING } from "../scripts/lib/hsk.ts";
 import type { Entry } from "../scripts/lib/model.ts";
 
@@ -93,6 +94,31 @@ test("a character has every reading, the most used first, and says where the add
 test("a variant form takes the main entry's Vietnamese, a different word doesn't", () => {
   assert.equal(entry("鸡|鷄|ji1").vi?.via, "鸡|雞|ji1");
   assert.ok(!entry("糖|醣|tang2").vi?.senses.includes("kẹo"));
+});
+
+test("Hán Việt: the reading that fits the word comes first, none is lost", () => {
+  const hv = (id: string) => entry(id).hanviet.map((h) => h.readings[0]).join(" ");
+  const want: Record<string, string> = {
+    "银行|銀行|yin2 hang2": "ngân hàng", "行动|行動|xing2 dong4": "hành động", "音乐|音樂|yin1 yue4": "âm nhạc", "快乐|快樂|kuai4 le4": "khoái lạc",
+    "长大|長大|zhang3 da4": "trưởng đại", "长城|長城|Chang2 cheng2": "trường thành", "调查|調查|diao4 cha2": "điều tra", "容易|容易|rong2 yi4": "dung dị",
+    "交易|交易|jiao1 yi4": "giao dịch", "判断|判斷|pan4 duan4": "phán đoán", "政治|政治|zheng4 zhi4": "chính trị", "实现|實現|shi2 xian4": "thực hiện",
+    "词汇|詞彙|ci2 hui4": "từ vựng", "汇率|匯率|hui4 lu:4": "hối suất", "由于|由於|you2 yu2": "do ư", "大使馆|大使館|da4 shi3 guan3": "đại sứ quán",
+  };
+  for (const [id, words] of Object.entries(want)) assert.equal(hv(id), words, id);
+  assert.deepEqual([...entry("银行|銀行|yin2 hang2").hanviet[1]!.readings].sort(), ["hành", "hàng", "hạng", "hạnh"].sort());
+});
+
+test("the hand-made Hán Việt tables have no dead lines", () => {
+  const words = new Set(r.entries.map((e) => e.simp));
+  const readings = new Map<string, Set<string>>();
+  for (const e of r.entries) for (const h of e.hanviet) for (const c of [h.char, h.trad]) if (c) readings.set(c, new Set([...(readings.get(c) ?? []), ...h.readings]));
+  for (const [k, v] of Object.entries(HANVIET_TABLES.BY_PINYIN)) assert.ok(readings.get(k.split("|")[0]!)?.has(v), `${k} has no reading ${v}`);
+  for (const [w, v] of Object.entries(HANVIET_TABLES.WORDS)) {
+    assert.ok(words.has(w), `${w} is not in the dictionary`);
+    const syl = v.split(" ");
+    assert.equal(syl.length, [...w].length, w);
+    syl.forEach((s, i) => s === "_" || assert.ok(readings.get([...w][i]!)!.has(s), `${w}: ${[...w][i]} has no reading ${s}`));
+  }
 });
 
 test("HSK words have Hán Việt and Vietnamese", () => {

@@ -1,0 +1,7 @@
+target: { char: "延" }
+field: hanviet.readings
+add: ["diên"]
+reason: A reading used today is missing from Thiều Chửu (catusf/tudien)
+evidence: hvdic.thivien.net/whv/延 (Âm Hán Việt)
+by: phucbm
+date: 2026-12-29

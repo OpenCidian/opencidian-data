@@ -1,0 +1,7 @@
+target: { entry: "蹜|蹜|suo1" }
+field: pinyin
+set: ["sù"]
+reason: CC-CEDICT has suō; the standard mainland reading is sù
+evidence: "Unicode Unihan 18.0, U+8E5C: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "㻬|㻬|tu2" }
+field: pinyin
+set: ["tū"]
+reason: CC-CEDICT has tú; the standard mainland reading is tū
+evidence: "Unicode Unihan 18.0, U+3EEC: kTGHZ2013, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

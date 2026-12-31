@@ -1,0 +1,7 @@
+target: { entry: "抆|抆|wen4" }
+field: pinyin
+set: ["wěn"]
+reason: CC-CEDICT has wèn; the standard mainland reading is wěn
+evidence: "Unicode Unihan 18.0, U+6286: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

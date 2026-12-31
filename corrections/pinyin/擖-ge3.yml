@@ -1,0 +1,7 @@
+target: { entry: "擖|擖|ge3" }
+field: pinyin
+set: ["kā"]
+reason: CC-CEDICT has gě; the standard mainland reading is kā
+evidence: "Unicode Unihan 18.0, U+64D6: kXHC1983, kMandarin"
+by: phucbm
+date: 2026-12-31

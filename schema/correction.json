@@ -34,7 +34,7 @@
     },
     "field": {
       "type": "string",
-      "pattern": "^(hanviet\\.readings|hanviet\\.\\d+\\.readings|vi\\.senses|en\\.senses)$"
+      "pattern": "^(hanviet\\.readings|hanviet\\.\\d+\\.readings|vi\\.senses|en\\.senses|pinyin)$"
     },
     "set": {
       "minItems": 1,

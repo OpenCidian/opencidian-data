@@ -13,7 +13,7 @@ Add one YAML file under `corrections/`, in a pull request that says `closes #<is
 ```yaml
 # corrections/hanviet/办.yml
 target: { char: "办" }              # a character (every word that has it), or { entry: "觉|覺|jiao4" } for one reading of one word
-field: hanviet.readings             # char: hanviet.readings · entry: hanviet.<i>.readings, vi.senses, en.senses
+field: hanviet.readings             # char: hanviet.readings · entry: pinyin, hanviet.<i>.readings, vi.senses, en.senses
 set: ["biện", "bạn"]                # or add: [...] / remove: [...]
 reason: Thiều Chửu lists bạn first; the reading in use today is biện
 evidence: Thiều Chửu, Hán Việt tự điển, 辦

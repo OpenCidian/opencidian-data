@@ -1,0 +1,7 @@
+target: { entry: "舡|舡|gang1" }
+field: pinyin
+set: ["chuán"]
+reason: CC-CEDICT has gāng; the standard mainland reading is chuán
+evidence: "Unicode Unihan 18.0, U+8221: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

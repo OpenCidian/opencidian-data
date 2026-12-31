@@ -1,0 +1,7 @@
+target: { entry: "祲|祲|jin1" }
+field: pinyin
+set: ["jìn"]
+reason: CC-CEDICT has jīn; the standard mainland reading is jìn
+evidence: "Unicode Unihan 18.0, U+7972: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

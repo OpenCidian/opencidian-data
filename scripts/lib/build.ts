@@ -160,6 +160,19 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
   for (const w of src.hsk) for (const f of w.forms) hskByKey.set(`${w.simp}|${matchKey(f.pinyinNum)}`, { hsk2: w.hsk2, hsk3: w.hsk3 });
   const hskUsed = new Set<string>();
 
+  // ── Pinyin corrections first: the Hán Việt order and the character's readings follow the pinyin. The id stays the source's.
+  const pinyinFix = new Map<string, string>();
+  for (const { file, c } of corrections) {
+    if (c.field !== "pinyin" || !("entry" in c.target)) continue;
+    const target = `entry:${c.target.entry}`;
+    const l = cedict.get(c.target.entry);
+    if (!l) { outcomes.push({ file, target, field: c.field, status: "target-missing" }); continue; }
+    const before = [toMarks(l.pinyinNum)];
+    const { value, changed } = applyOp(before, c);
+    if (changed) pinyinFix.set(c.target.entry, value[0]!);
+    outcomes.push({ file, target, field: c.field, status: changed ? "applied" : "no-op", before, after: value });
+  }
+
   // ── Entries.
   const entries: Entry[] = [];
   const byId = new Map<string, Entry>();
@@ -196,13 +209,14 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
     const classifiers = en.classifiers.length ? { items: dedupeRefs(en.classifiers), src: "cc-cedict" as const } : vi?.classifiers.length ? { items: dedupeRefs(vi.classifiers), src: "cvdict" as const } : undefined;
     const refs = dedupeRefs(en.refs);
 
+    const pinyinNum = pinyinFix.has(id) ? pinyinFix.get(id)!.split(" ").map(toNumbers).join(" ") : l.pinyinNum;
     const e: Entry = {
       id,
       simp: l.simp,
       trad: l.trad,
-      pinyin: toMarks(l.pinyinNum),
-      pinyinNum: l.pinyinNum,
-      hanviet: orderHanviet(l.simp, l.pinyinNum, hanviet, vi?.senses ?? []),
+      pinyin: toMarks(pinyinNum),
+      pinyinNum,
+      hanviet: orderHanviet(l.simp, pinyinNum, hanviet, vi?.senses ?? []),
       vi: vi && vi.senses.length ? { senses: vi.senses, src: "cvdict" } : null,
       en: { senses: en.senses, src: "cc-cedict" },
     };
@@ -214,7 +228,7 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
       e.hsk = { ...(h.hsk2 ? { hsk2: h.hsk2 } : {}), ...(h.hsk3 ? { hsk3: h.hsk3 } : {}), src: "hsk" };
       hskUsed.add(hk);
     }
-    const corrected = new Set<string>();
+    const corrected = new Set<string>(pinyinFix.has(id) ? ["pinyin"] : []);
     hanviet.forEach((h, i) => { if (h.src === "correction") corrected.add(`hanviet.${i}.readings`); });
     if (corrected.size) e.corrected = [...corrected];
     entries.push(e);
@@ -265,7 +279,7 @@ export function build(src: SourceData, corrections: LoadedCorrection[]): BuildRe
 
   // ── Entry corrections (one pronunciation of one word).
   for (const { file, c } of corrections) {
-    if (!("entry" in c.target)) continue;
+    if (!("entry" in c.target) || c.field === "pinyin") continue;
     const target = `entry:${c.target.entry}`;
     const e = byId.get(c.target.entry);
     if (!e) { outcomes.push({ file, target, field: c.field, status: "target-missing" }); continue; }

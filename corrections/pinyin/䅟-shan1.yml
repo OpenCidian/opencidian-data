@@ -1,0 +1,7 @@
+target: { entry: "䅟|穇|shan1" }
+field: pinyin
+set: ["cǎn"]
+reason: CC-CEDICT has shān; the standard mainland reading is cǎn
+evidence: "Unicode Unihan 18.0, U+415F: kTGHZ2013, kXHC1983, kMandarin"
+by: phucbm
+date: 2026-12-31

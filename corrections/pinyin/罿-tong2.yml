@@ -1,0 +1,7 @@
+target: { entry: "罿|罿|tong2" }
+field: pinyin
+set: ["chōng"]
+reason: CC-CEDICT has tóng; the standard mainland reading is chōng
+evidence: "Unicode Unihan 18.0, U+7F7F: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

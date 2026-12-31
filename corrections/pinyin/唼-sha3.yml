@@ -1,0 +1,7 @@
+target: { entry: "唼|唼|sha3" }
+field: pinyin
+set: ["shà"]
+reason: CC-CEDICT has shǎ; the standard mainland reading is shà
+evidence: "Unicode Unihan 18.0, U+553C: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "黦|黦|yu4" }
+field: pinyin
+set: ["yuè"]
+reason: CC-CEDICT has yù; the standard mainland reading is yuè
+evidence: "Unicode Unihan 18.0, U+9EE6: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

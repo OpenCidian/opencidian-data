@@ -1,0 +1,7 @@
+target: { entry: "黕|黕|zhen3" }
+field: pinyin
+set: ["dǎn"]
+reason: CC-CEDICT has zhěn; the standard mainland reading is dǎn
+evidence: "Unicode Unihan 18.0, U+9ED5: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

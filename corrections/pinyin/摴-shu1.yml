@@ -1,0 +1,7 @@
+target: { entry: "摴|摴|shu1" }
+field: pinyin
+set: ["chū"]
+reason: CC-CEDICT has shū; the standard mainland reading is chū
+evidence: "Unicode Unihan 18.0, U+6474: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

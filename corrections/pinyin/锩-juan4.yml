@@ -1,0 +1,7 @@
+target: { entry: "锩|錈|juan4" }
+field: pinyin
+set: ["juǎn"]
+reason: CC-CEDICT has juàn; the standard mainland reading is juǎn
+evidence: "Unicode Unihan 18.0, U+9529: kTGHZ2013, kXHC1983, kMandarin"
+by: phucbm
+date: 2026-12-31

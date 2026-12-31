@@ -1,0 +1,7 @@
+target: { entry: "𪣻|塿|lou3" }
+field: pinyin
+set: ["lóu"]
+reason: CC-CEDICT has lǒu; the standard mainland reading is lóu
+evidence: "Unicode Unihan 18.0, U+2A8FB: kTGHZ2013, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "矼|矼|jiang1" }
+field: pinyin
+set: ["gāng"]
+reason: CC-CEDICT has jiāng; the standard mainland reading is gāng
+evidence: "Unicode Unihan 18.0, U+77FC: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

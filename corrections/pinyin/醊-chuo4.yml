@@ -1,0 +1,7 @@
+target: { entry: "醊|醊|chuo4" }
+field: pinyin
+set: ["zhuì"]
+reason: CC-CEDICT has chuò; the standard mainland reading is zhuì
+evidence: "Unicode Unihan 18.0, U+918A: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -139,3 +139,11 @@ test("every difference from hieu-chu-han's dictionary.json (sample) is explained
   const badHv = Object.keys(hanviet).filter((k) => !(k in HV_EXPLAINED));
   assert.deepEqual(badHv, [], "Hán Việt: hieu-chu-han had a reading OpenCidian lacks, or a difference with no explanation");
 });
+
+test("a pinyin correction changes the reading, not the id", () => {
+  const e = entry("搕|搕|ke4");
+  assert.deepEqual([e.pinyin, e.pinyinNum, e.corrected], ["kē", "ke1", ["pinyin"]]);
+  const c = { reason: "r", evidence: "e", by: "x", date: "2026-12-31", target: { entry: "觉得|覺得|jue2 de5" }, field: "pinyin", set: ["jué dé"] };
+  const w = build(src, [{ file: "t.yml", c }]).entries.find((x) => x.id === "觉得|覺得|jue2 de5")!;
+  assert.deepEqual([w.pinyin, w.pinyinNum], ["jué dé", "jue2 de2"]);
+});

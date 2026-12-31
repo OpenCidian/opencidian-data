@@ -1,0 +1,7 @@
+target: { entry: "薢|薢|xiao4" }
+field: pinyin
+set: ["xiè"]
+reason: CC-CEDICT has xiào; the standard mainland reading is xiè
+evidence: "Unicode Unihan 18.0, U+85A2: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

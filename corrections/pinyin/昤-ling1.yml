@@ -1,0 +1,7 @@
+target: { entry: "昤|昤|ling1" }
+field: pinyin
+set: ["líng"]
+reason: CC-CEDICT has līng; the standard mainland reading is líng
+evidence: "Unicode Unihan 18.0, U+6624: kTGHZ2013, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

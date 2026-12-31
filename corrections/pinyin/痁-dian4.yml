@@ -1,0 +1,7 @@
+target: { entry: "痁|痁|dian4" }
+field: pinyin
+set: ["shān"]
+reason: CC-CEDICT has diàn; the standard mainland reading is shān
+evidence: "Unicode Unihan 18.0, U+75C1: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

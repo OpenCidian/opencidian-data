@@ -1,0 +1,7 @@
+target: { entry: "禔|禔|ti2" }
+field: pinyin
+set: ["zhī"]
+reason: CC-CEDICT has tí; the standard mainland reading is zhī
+evidence: "Unicode Unihan 18.0, U+7994: kTGHZ2013, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "嬬|嬬|xu1" }
+field: pinyin
+set: ["rú"]
+reason: CC-CEDICT has xū; the standard mainland reading is rú
+evidence: "Unicode Unihan 18.0, U+5B2C: kTGHZ2013, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

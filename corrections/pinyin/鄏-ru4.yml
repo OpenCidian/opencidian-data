@@ -1,0 +1,7 @@
+target: { entry: "鄏|鄏|ru4" }
+field: pinyin
+set: ["rǔ"]
+reason: CC-CEDICT has rù; the standard mainland reading is rǔ
+evidence: "Unicode Unihan 18.0, U+910F: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

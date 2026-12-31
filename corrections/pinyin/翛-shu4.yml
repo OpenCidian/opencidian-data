@@ -1,0 +1,7 @@
+target: { entry: "翛|翛|shu4" }
+field: pinyin
+set: ["xiāo"]
+reason: CC-CEDICT has shù; the standard mainland reading is xiāo
+evidence: "Unicode Unihan 18.0, U+7FDB: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "髲|髲|pi4" }
+field: pinyin
+set: ["bì"]
+reason: CC-CEDICT has pì; the standard mainland reading is bì
+evidence: "Unicode Unihan 18.0, U+9AF2: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

@@ -1,0 +1,7 @@
+target: { entry: "芨|芨|ji2" }
+field: pinyin
+set: ["jī"]
+reason: CC-CEDICT has jí; the standard mainland reading is jī
+evidence: "Unicode Unihan 18.0, U+82A8: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

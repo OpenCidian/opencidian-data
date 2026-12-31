@@ -1,0 +1,7 @@
+target: { entry: "砠|砠|qu1" }
+field: pinyin
+set: ["jū"]
+reason: CC-CEDICT has qū; the standard mainland reading is jū
+evidence: "Unicode Unihan 18.0, U+7820: kTGHZ2013, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

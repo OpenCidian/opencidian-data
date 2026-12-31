@@ -1,0 +1,7 @@
+target: { entry: "锓|鋟|qin2" }
+field: pinyin
+set: ["qǐn"]
+reason: CC-CEDICT has qín; the standard mainland reading is qǐn
+evidence: "Unicode Unihan 18.0, U+9513: kTGHZ2013, kXHC1983, kMandarin"
+by: phucbm
+date: 2026-12-31

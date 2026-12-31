@@ -1,0 +1,7 @@
+target: { entry: "暍|暍|he4" }
+field: pinyin
+set: ["yē"]
+reason: CC-CEDICT has hè; the standard mainland reading is yē
+evidence: "Unicode Unihan 18.0, U+668D: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

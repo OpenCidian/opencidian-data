@@ -1,0 +1,7 @@
+target: { entry: "禫|禫|tan3" }
+field: pinyin
+set: ["dàn"]
+reason: CC-CEDICT has tǎn; the standard mainland reading is dàn
+evidence: "Unicode Unihan 18.0, U+79AB: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

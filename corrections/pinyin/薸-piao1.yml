@@ -1,0 +1,7 @@
+target: { entry: "薸|薸|piao1" }
+field: pinyin
+set: ["piáo"]
+reason: CC-CEDICT has piāo; the standard mainland reading is piáo
+evidence: "Unicode Unihan 18.0, U+85B8: kTGHZ2013, kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

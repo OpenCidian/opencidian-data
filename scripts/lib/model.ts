@@ -38,7 +38,7 @@ export const Entry = z.object({
   trad: z.string(),
   /** Tone marks, one space between syllables: "jué de". */
   pinyin: z.string(),
-  /** CC-CEDICT's own pinyin: "jue2 de5". */
+  /** CC-CEDICT's own pinyin: "jue2 de5"; changed with `pinyin` by a correction, while `id` keeps the source's. */
   pinyinNum: z.string(),
   /** One item per Han character of the simplified form, in order. */
   hanviet: z.array(EntryHanviet),
@@ -90,8 +90,8 @@ export const Correction = z
   .object({
     /** A character (all its words), or one entry (one pronunciation of a word). */
     target: z.union([z.object({ char: z.string().regex(/^\p{Script=Han}$/u, "one Han character") }).strict(), z.object({ entry: z.string() }).strict()]),
-    /** Char: hanviet.readings. Entry: hanviet.<i>.readings, vi.senses, en.senses. */
-    field: z.string().regex(/^(hanviet\.readings|hanviet\.\d+\.readings|vi\.senses|en\.senses)$/),
+    /** Char: hanviet.readings. Entry: pinyin (tone marks, one value; the entry keeps its id), hanviet.<i>.readings, vi.senses, en.senses. */
+    field: z.string().regex(/^(hanviet\.readings|hanviet\.\d+\.readings|vi\.senses|en\.senses|pinyin)$/),
     set: StrList.optional(),
     add: StrList.optional(),
     remove: StrList.optional(),
@@ -103,7 +103,8 @@ export const Correction = z
   })
   .strict()
   .refine((c) => [c.set, c.add, c.remove].filter(Boolean).length === 1, "exactly one of set, add, remove")
-  .refine((c) => ("char" in c.target) === c.field.startsWith("hanviet.readings"), "a char target takes hanviet.readings; an entry target takes hanviet.<i>.readings, vi.senses or en.senses");
+  .refine((c) => ("char" in c.target) === c.field.startsWith("hanviet.readings"), "a char target takes hanviet.readings; an entry target takes pinyin, hanviet.<i>.readings, vi.senses or en.senses")
+  .refine((c) => c.field !== "pinyin" || c.set?.length === 1, "pinyin takes set with one value");
 export type Correction = z.infer<typeof Correction>;
 
 export const Meta = z.object({

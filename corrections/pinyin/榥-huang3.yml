@@ -1,0 +1,7 @@
+target: { entry: "榥|榥|huang3" }
+field: pinyin
+set: ["huàng"]
+reason: CC-CEDICT has huǎng; the standard mainland reading is huàng
+evidence: "Unicode Unihan 18.0, U+69A5: kXHC1983, kHanyuPinyin, kMandarin"
+by: phucbm
+date: 2026-12-31

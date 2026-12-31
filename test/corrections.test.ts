@@ -28,3 +28,11 @@ test("every correction file in the repo loads", () => {
   const { errors } = loadCorrections();
   assert.deepEqual(errors, []);
 });
+
+test("pinyin: one value, on an entry", () => {
+  const base = { reason: "r", evidence: "e", by: "x", date: "2026-12-31" };
+  assert.ok(Correction.safeParse({ ...base, target: { entry: "搕|搕|ke4" }, field: "pinyin", set: ["kē"] }).success);
+  assert.ok(!Correction.safeParse({ ...base, target: { entry: "搕|搕|ke4" }, field: "pinyin", add: ["kē"] }).success);
+  assert.ok(!Correction.safeParse({ ...base, target: { entry: "搕|搕|ke4" }, field: "pinyin", set: ["kē", "kè"] }).success);
+  assert.ok(!Correction.safeParse({ ...base, target: { char: "搕" }, field: "pinyin", set: ["kē"] }).success);
+});

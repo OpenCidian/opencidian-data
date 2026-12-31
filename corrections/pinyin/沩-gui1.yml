@@ -1,0 +1,7 @@
+target: { entry: "沩|溈|gui1" }
+field: pinyin
+set: ["wéi"]
+reason: CC-CEDICT has guī; the standard mainland reading is wéi
+evidence: "Unicode Unihan 18.0, U+6CA9: kTGHZ2013, kXHC1983, kMandarin"
+by: phucbm
+date: 2026-12-31
